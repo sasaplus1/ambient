@@ -145,11 +145,7 @@ export function DialSettings({ onClose }: DialSettingsProps) {
   };
 
   return (
-    <div
-      class="dial-settings"
-      data-level={level.kind}
-      data-item={level.kind === 'value' ? level.item : undefined}
-    >
+    <div class="dial-settings" data-level={level.kind}>
       <div
         class="dial"
         ref={dialRef}

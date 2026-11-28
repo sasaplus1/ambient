@@ -39,14 +39,6 @@
   );
 }
 
-.dial-settings[data-level='value']:not([data-item='theme']) .dial {
-  background: radial-gradient(
-    circle closest-side,
-    transparent 50%,
-    var(--bg) 50%
-  );
-}
-
 .dial__string {
   position: absolute;
   inset: 14cqmin;
@@ -145,14 +137,6 @@
       circle closest-side,
       transparent 50%,
       color-mix(in srgb, var(--bg) 55%, transparent) 50%
-    );
-  }
-
-  .dial-settings[data-level='value']:not([data-item='theme']) .dial {
-    background: radial-gradient(
-      circle closest-side,
-      transparent 50%,
-      color-mix(in srgb, var(--bg) 92%, transparent) 50%
     );
   }
 
