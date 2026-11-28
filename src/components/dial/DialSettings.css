@@ -157,18 +157,25 @@
 
 .dial__actions {
   display: flex;
-  gap: 2.5cqmin;
+  gap: 4cqmin;
 }
 
 .dial__action {
-  padding: 2cqmin 4cqmin;
+  display: grid;
+  place-items: center;
+
+  width: 11cqmin;
+  height: 11cqmin;
 
   border: 1px solid var(--surface-border);
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--surface);
   color: var(--fg);
-  font-size: 4.2cqmin;
-  line-height: 1;
+}
+
+.dial__action svg {
+  width: 5.5cqmin;
+  height: 5.5cqmin;
 }
 
 .dial__action[data-primary='true'] {

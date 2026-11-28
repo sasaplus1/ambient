@@ -26,6 +26,43 @@ type Level =
 /** Inside this fraction of the radius a drag is a press on the centre, not a turn. */
 const RIM_FROM = 0.55;
 
+const ICON_PATHS = {
+  close: 'M6 6l12 12M18 6L6 18',
+  back: 'M15 5l-7 7 7 7',
+  done: 'M5 12.5l4.5 4.5L19 7',
+} as const;
+
+type ActionButtonProps = {
+  icon: keyof typeof ICON_PATHS;
+  label: string;
+  primary?: boolean;
+  onClick: () => void;
+};
+
+function ActionButton({ icon, label, primary, onClick }: ActionButtonProps) {
+  return (
+    <button
+      type="button"
+      class="dial__action"
+      data-primary={primary}
+      aria-label={label}
+      onClick={onClick}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d={ICON_PATHS[icon]} />
+      </svg>
+    </button>
+  );
+}
+
 function findCategory(key: string): DialCategory | undefined {
   return dialCategories().find((category) => category.key === key);
 }
@@ -185,39 +222,35 @@ export function DialSettings({ onClose }: DialSettingsProps) {
           )}
           <div class="dial__actions">
             {level.kind === 'categories' && (
-              <button type="button" class="dial__action" onClick={onClose}>
-                {settingsText('settings.close')}
-              </button>
+              <ActionButton
+                icon="close"
+                label={settingsText('settings.close')}
+                onClick={onClose}
+              />
             )}
             {level.kind === 'items' && (
-              <button
-                type="button"
-                class="dial__action"
+              <ActionButton
+                icon="back"
+                label={settingsText('dial.back')}
                 onClick={() => setLevel({ kind: 'categories' })}
-              >
-                {settingsText('dial.back')}
-              </button>
+              />
             )}
             {level.kind === 'value' && (
               <>
-                <button
-                  type="button"
-                  class="dial__action"
+                <ActionButton
+                  icon="close"
+                  label={settingsText('dial.cancel')}
                   onClick={() => {
                     settings.value = level.before;
                     leaveValue(level.category);
                   }}
-                >
-                  {settingsText('dial.cancel')}
-                </button>
-                <button
-                  type="button"
-                  class="dial__action"
-                  data-primary="true"
+                />
+                <ActionButton
+                  icon="done"
+                  label={settingsText('dial.done')}
+                  primary
                   onClick={() => leaveValue(level.category)}
-                >
-                  {settingsText('dial.done')}
-                </button>
+                />
               </>
             )}
           </div>
