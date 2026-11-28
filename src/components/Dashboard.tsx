@@ -139,7 +139,7 @@ export function Dashboard() {
       */}
       <div class="pixel-shift">
         {single ? (
-          home && <SingleFaceView faces={faces} current={home} />
+          home && <SingleFaceView faces={faces} home={home} />
         ) : (
           <div class="dashboard__widgets">
             {clockType === 'analog' ? (
