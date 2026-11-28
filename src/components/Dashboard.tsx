@@ -164,6 +164,7 @@ export function Dashboard() {
               faces={faces}
               home={home}
               onTap={() => setFaceMenuOpen(true)}
+              paused={settingsState !== 'closed'}
             />
           )
         ) : (

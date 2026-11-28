@@ -13,6 +13,7 @@ export type Face = {
 type SingleFaceViewProps = {
   faces: readonly Face[];
   home: FaceId;
+  paused: boolean;
   onTap: () => void;
 };
 
@@ -30,7 +31,12 @@ type Selection = {
   swiped: boolean;
 };
 
-export function SingleFaceView({ faces, home, onTap }: SingleFaceViewProps) {
+export function SingleFaceView({
+  faces,
+  home,
+  paused,
+  onTap,
+}: SingleFaceViewProps) {
   const [selected, setSelected] = useState<Selection>({
     face: home,
     swiped: false,
@@ -43,6 +49,10 @@ export function SingleFaceView({ faces, home, onTap }: SingleFaceViewProps) {
   const idsKey = ids.join();
 
   useEffect(() => {
+    if (paused) {
+      return;
+    }
+
     if (current === home) {
       const visitor = nextVisitor(ids, home, lastVisitor.current);
 
@@ -65,7 +75,7 @@ export function SingleFaceView({ faces, home, onTap }: SingleFaceViewProps) {
 
     return () => window.clearTimeout(timer);
     // ids is rebuilt every render; idsKey stands for its contents
-  }, [current, home, selected, idsKey]);
+  }, [current, home, selected, idsKey, paused]);
 
   const onPointerDown = (event: PointerEvent) => {
     swipeStart.current = { x: event.clientX, y: event.clientY };
