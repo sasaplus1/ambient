@@ -98,29 +98,31 @@ export function SingleFaceView({ faces, home, onTap }: SingleFaceViewProps) {
 
   return (
     <div
-      class="single-face"
+      class="single-face-area"
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={() => {
         swipeStart.current = null;
       }}
     >
-      {faces.map(({ id, content }) => {
-        const active = id === current;
+      <div class="single-face">
+        {faces.map(({ id, content }) => {
+          const active = id === current;
 
-        return (
-          <section
-            key={id}
-            class="single-face__face"
-            data-face={id}
-            data-active={active}
-            aria-hidden={!active}
-            inert={!active}
-          >
-            {content}
-          </section>
-        );
-      })}
+          return (
+            <section
+              key={id}
+              class="single-face__face"
+              data-face={id}
+              data-active={active}
+              aria-hidden={!active}
+              inert={!active}
+            >
+              {content}
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }

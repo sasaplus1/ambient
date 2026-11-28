@@ -1,13 +1,19 @@
+.single-face-area {
+  display: grid;
+  place-items: center;
+
+  height: 100dvh;
+
+  /* Horizontal drags are swipes between faces, not the browser's to take */
+  touch-action: none;
+  user-select: none;
+}
+
 .single-face {
   position: relative;
 
   width: min(100vw, 100dvh);
   height: min(100vw, 100dvh);
-  margin-inline: auto;
-
-  /* Horizontal drags are swipes between faces, not the browser's to take */
-  touch-action: none;
-  user-select: none;
 }
 
 .single-face__face {
