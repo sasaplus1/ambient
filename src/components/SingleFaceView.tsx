@@ -13,10 +13,12 @@ export type Face = {
 type SingleFaceViewProps = {
   faces: readonly Face[];
   home: FaceId;
+  onTap: () => void;
 };
 
 /** Short enough for a flick, long enough that a tap that drifts is not one. */
 const SWIPE_MIN_PX = 40;
+const TAP_MAX_PX = 10;
 
 const VISIT_EVERY_MS = 3 * 60_000;
 const VISIT_FOR_MS = 10_000;
@@ -28,7 +30,7 @@ type Selection = {
   swiped: boolean;
 };
 
-export function SingleFaceView({ faces, home }: SingleFaceViewProps) {
+export function SingleFaceView({ faces, home, onTap }: SingleFaceViewProps) {
   const [selected, setSelected] = useState<Selection>({
     face: home,
     swiped: false,
@@ -80,6 +82,12 @@ export function SingleFaceView({ faces, home }: SingleFaceViewProps) {
 
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
+
+    if (Math.abs(dx) <= TAP_MAX_PX && Math.abs(dy) <= TAP_MAX_PX) {
+      onTap();
+
+      return;
+    }
 
     if (Math.abs(dx) < SWIPE_MIN_PX || Math.abs(dx) < Math.abs(dy)) {
       return;

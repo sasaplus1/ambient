@@ -1,8 +1,9 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useRecentActivity } from '../hooks/useRecentActivity';
 import type { FaceId } from '../lib/faces';
+import { settingsText } from '../state/locale';
 import { settings, updateSettings } from '../state/settings';
 
 import { AmbientModeButton } from './AmbientModeButton';
@@ -28,6 +29,8 @@ const CONTROLS_IDLE_MS = 4_000;
  */
 const SQUARE_SCREEN = '(min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4)';
 
+const FACE_MENU_MS = 4_000;
+
 /**
  * Three states rather than a flag, because on the way out the settings are
  * still on screen. The panel reports when its fade has finished, and only then
@@ -48,6 +51,23 @@ export function Dashboard() {
   } = settings.value;
   const [settingsState, setSettingsState] = useState<SettingsState>('closed');
   const single = useMediaQuery(SQUARE_SCREEN);
+  const [faceMenuOpen, setFaceMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!faceMenuOpen) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => setFaceMenuOpen(false), FACE_MENU_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [faceMenuOpen]);
+
+  const openSettings = () => {
+    setFaceMenuOpen(false);
+    setSettingsState('open');
+    updateSettings({ controlsSeen: true });
+  };
 
   /*
    * The corner controls rest almost invisible, which suits a screen that is
@@ -139,7 +159,13 @@ export function Dashboard() {
       */}
       <div class="pixel-shift">
         {single ? (
-          home && <SingleFaceView faces={faces} home={home} />
+          home && (
+            <SingleFaceView
+              faces={faces}
+              home={home}
+              onTap={() => setFaceMenuOpen(true)}
+            />
+          )
         ) : (
           <div class="dashboard__widgets">
             {clockType === 'analog' ? (
@@ -175,17 +201,28 @@ export function Dashboard() {
       )}
 
       {/* Back underneath the panel as it fades, rather than after it has gone */}
-      {settingsState !== 'open' && (
-        <div class="dashboard__controls" data-visible={controlsVisible}>
-          <AmbientModeButton />
-          <SettingsButton
-            onClick={() => {
-              setSettingsState('open');
-              updateSettings({ controlsSeen: true });
-            }}
-          />
-        </div>
-      )}
+      {settingsState !== 'open' &&
+        (single ? (
+          <div
+            class="face-menu"
+            data-open={faceMenuOpen}
+            inert={!faceMenuOpen}
+          >
+            <button
+              type="button"
+              class="face-menu__backdrop"
+              aria-label={settingsText('settings.close')}
+              onClick={() => setFaceMenuOpen(false)}
+            />
+            <AmbientModeButton />
+            <SettingsButton onClick={openSettings} />
+          </div>
+        ) : (
+          <div class="dashboard__controls" data-visible={controlsVisible}>
+            <AmbientModeButton />
+            <SettingsButton onClick={openSettings} />
+          </div>
+        ))}
     </div>
   );
 }

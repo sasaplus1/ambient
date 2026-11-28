@@ -167,13 +167,59 @@ body {
   padding: 0;
 }
 
-/* A round screen has no corners to put them in */
-.dashboard[data-layout='single'] .ambient-button {
-  left: calc(50% - 3rem);
-  bottom: 1.25rem;
+/*
+ * A round screen has no corners for the controls to rest in, so on the
+ * single-face layout they stay out of sight until a tap brings them up in the
+ * middle, large enough to hit on a small screen.
+ */
+.face-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+
+  background: rgb(0 0 0 / 0.45);
+
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 400ms ease,
+    visibility 0s linear 400ms;
 }
 
-.dashboard[data-layout='single'] .settings-button {
-  right: calc(50% - 3rem);
-  bottom: 1.25rem;
+/* Quick on the way in, so the tap is answered */
+.face-menu[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 120ms ease,
+    visibility 0s;
+}
+
+.face-menu__backdrop {
+  position: absolute;
+  inset: 0;
+
+  background: none;
+}
+
+.face-menu .ambient-button,
+.face-menu .settings-button {
+  position: relative;
+
+  width: 4.5rem;
+  height: 4.5rem;
+
+  background: rgb(255 255 255 / 0.12);
+  color: var(--fg);
+  opacity: 1;
+}
+
+.face-menu svg {
+  width: 2rem;
+  height: 2rem;
 }
