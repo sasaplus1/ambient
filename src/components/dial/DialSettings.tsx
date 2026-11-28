@@ -145,7 +145,11 @@ export function DialSettings({ onClose }: DialSettingsProps) {
   };
 
   return (
-    <div class="dial-settings" data-level={level.kind}>
+    <div
+      class="dial-settings"
+      data-level={level.kind}
+      data-item={level.kind === 'value' ? level.item : undefined}
+    >
       <div
         class="dial"
         ref={dialRef}
@@ -154,6 +158,8 @@ export function DialSettings({ onClose }: DialSettingsProps) {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
       >
+        {asDots && <div class="dial__string" />}
+
         {options.map((option, index) => (
           <button
             key={option.value}

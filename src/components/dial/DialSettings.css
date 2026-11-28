@@ -34,9 +34,27 @@
 .dial-settings[data-level='value'] .dial {
   background: radial-gradient(
     circle closest-side,
-    transparent 56%,
-    var(--scrim) 58%
+    transparent 50%,
+    var(--scrim) 50%
   );
+}
+
+.dial-settings[data-level='value']:not([data-item='theme']) .dial {
+  background: radial-gradient(
+    circle closest-side,
+    transparent 50%,
+    var(--bg) 50%
+  );
+}
+
+.dial__string {
+  position: absolute;
+  inset: 14cqmin;
+
+  border: 0.4cqmin solid var(--fg-tertiary);
+  border-radius: 50%;
+
+  pointer-events: none;
 }
 
 .dial__option {
@@ -80,7 +98,8 @@
   height: 2.6cqmin;
 
   border-radius: 50%;
-  background: var(--fg-tertiary);
+  background: var(--fg-secondary);
+  box-shadow: 0 0 0 0.9cqmin var(--bg);
   transition:
     width 150ms ease,
     height 150ms ease;
@@ -117,6 +136,29 @@
 .dial-settings[data-level='value'] .dial__centre {
   background: var(--scrim);
   backdrop-filter: blur(6px);
+}
+
+/* A black scrim turns a light theme to mud; its own colour does not */
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .dial-settings[data-level='value'] .dial {
+    background: radial-gradient(
+      circle closest-side,
+      transparent 50%,
+      color-mix(in srgb, var(--bg) 55%, transparent) 50%
+    );
+  }
+
+  .dial-settings[data-level='value']:not([data-item='theme']) .dial {
+    background: radial-gradient(
+      circle closest-side,
+      transparent 50%,
+      color-mix(in srgb, var(--bg) 92%, transparent) 50%
+    );
+  }
+
+  .dial-settings[data-level='value'] .dial__centre {
+    background: color-mix(in srgb, var(--bg) 75%, transparent);
+  }
 }
 
 .dial__title {
