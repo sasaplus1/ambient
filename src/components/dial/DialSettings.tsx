@@ -2,6 +2,8 @@ import { useRef, useState } from 'preact/hooks';
 
 import { optionAngle, optionAt } from '../../lib/dial';
 import { settingsText } from '../../state/locale';
+import { settings } from '../../state/settings';
+import type { Settings } from '../../types';
 
 import {
   type DialCategory,
@@ -19,7 +21,7 @@ type DialSettingsProps = {
 type Level =
   | { kind: 'categories' }
   | { kind: 'items'; category: string }
-  | { kind: 'value'; category: string; item: string; initial: string };
+  | { kind: 'value'; category: string; item: string; before: Settings };
 
 /** Inside this fraction of the radius a drag is a press on the centre, not a turn. */
 const RIM_FROM = 0.55;
@@ -38,7 +40,12 @@ export function DialSettings({ onClose }: DialSettingsProps) {
   const dragging = useRef(false);
 
   const enterItem = (category: string, item: DialItem) => {
-    setLevel({ kind: 'value', category, item: item.key, initial: item.get() });
+    setLevel({
+      kind: 'value',
+      category,
+      item: item.key,
+      before: settings.value,
+    });
   };
 
   const enterCategory = (category: DialCategory) => {
@@ -197,7 +204,7 @@ export function DialSettings({ onClose }: DialSettingsProps) {
                   type="button"
                   class="dial__action"
                   onClick={() => {
-                    findItem(level.category, level.item)?.set(level.initial);
+                    settings.value = level.before;
                     leaveValue(level.category);
                   }}
                 >
