@@ -21,9 +21,6 @@ type Level =
   | { kind: 'items'; category: string }
   | { kind: 'value'; category: string; item: string; initial: string };
 
-/** Past this many, labels round the rim would overlap; dots stand in for them. */
-const MAX_LABELS = 8;
-
 /** Inside this fraction of the radius a drag is a press on the centre, not a turn. */
 const RIM_FROM = 0.55;
 
@@ -100,7 +97,7 @@ export function DialSettings({ onClose }: DialSettingsProps) {
     pick = (value) => item?.set(value);
   }
 
-  const asDots = options.length > MAX_LABELS;
+  const asDots = level.kind === 'value';
   const selectedLabel = options.find(({ value }) => value === selected)?.label;
 
   const pickAt = (event: PointerEvent): boolean => {
@@ -174,7 +171,7 @@ export function DialSettings({ onClose }: DialSettingsProps) {
 
         <div class="dial__centre">
           <p class="dial__title">{title}</p>
-          {level.kind === 'value' && asDots && (
+          {level.kind === 'value' && (
             <p class="dial__value">{selectedLabel}</p>
           )}
           <div class="dial__actions">

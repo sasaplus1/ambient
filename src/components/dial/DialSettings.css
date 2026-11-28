@@ -34,8 +34,8 @@
 .dial-settings[data-level='value'] .dial {
   background: radial-gradient(
     circle closest-side,
-    transparent 72%,
-    var(--scrim) 74%
+    transparent 56%,
+    var(--scrim) 58%
   );
 }
 
@@ -63,24 +63,34 @@
 }
 
 .dial__option[data-shape='dot'] {
-  --dial-radius: -44cqmin;
+  --dial-radius: -36cqmin;
 
-  width: 3cqmin;
-  height: 3cqmin;
+  display: grid;
+  place-items: center;
+
+  /* The dot is drawn small; the button around it is what a finger has to hit */
+  width: 8cqmin;
+  height: 8cqmin;
+}
+
+.dial__option[data-shape='dot']::before {
+  content: '';
+
+  width: 2.6cqmin;
+  height: 2.6cqmin;
 
   border-radius: 50%;
   background: var(--fg-tertiary);
+  transition:
+    width 150ms ease,
+    height 150ms ease;
 }
 
-.dial__option[aria-pressed='true'] {
-  border-color: transparent;
+.dial__option[data-shape='dot'][aria-pressed='true']::before {
+  width: 4.6cqmin;
+  height: 4.6cqmin;
+
   background: var(--accent);
-  color: #ffffff;
-}
-
-.dial__option[data-shape='dot'][aria-pressed='true'] {
-  width: 5cqmin;
-  height: 5cqmin;
 }
 
 .dial__centre {
@@ -94,9 +104,19 @@
   align-items: center;
   gap: 3cqmin;
 
-  width: 48cqmin;
+  justify-content: center;
 
+  width: 50cqmin;
+  height: 50cqmin;
+
+  border-radius: 50%;
   text-align: center;
+}
+
+/* Over the face, which is the preview, the text needs a ground of its own */
+.dial-settings[data-level='value'] .dial__centre {
+  background: var(--scrim);
+  backdrop-filter: blur(6px);
 }
 
 .dial__title {
