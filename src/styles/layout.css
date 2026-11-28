@@ -157,3 +157,23 @@ body {
 .dashboard__controls[data-visible='true'] {
   --control-opacity: 1;
 }
+
+/*
+ * After the orientation rules, which a square screen also matches: it counts
+ * as portrait, and the room reserved there for the credit would push the face
+ * off centre, when here the credit is inside the weather face instead.
+ */
+.dashboard[data-layout='single'] {
+  padding: 0;
+}
+
+/* A round screen has no corners to put them in */
+.dashboard[data-layout='single'] .ambient-button {
+  left: calc(50% - 3rem);
+  bottom: 1.25rem;
+}
+
+.dashboard[data-layout='single'] .settings-button {
+  right: calc(50% - 3rem);
+  bottom: 1.25rem;
+}

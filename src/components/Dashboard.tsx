@@ -1,6 +1,8 @@
 import { useState } from 'preact/hooks';
 
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useRecentActivity } from '../hooks/useRecentActivity';
+import type { FaceId } from '../lib/faces';
 import { settings, updateSettings } from '../state/settings';
 
 import { AmbientModeButton } from './AmbientModeButton';
@@ -11,6 +13,7 @@ import { DateDisplay } from './DateDisplay';
 import { DebugOverlay } from './debug/DebugOverlay';
 import { SettingsButton } from './settings/SettingsButton';
 import { SettingsOverlay } from './settings/SettingsOverlay';
+import { type Face, SingleFaceView } from './SingleFaceView';
 import { ThemeBackdrop } from './ThemeBackdrop';
 import { Footer } from './Footer';
 import { Forecast } from './weather/Forecast';
@@ -18,6 +21,12 @@ import { Weather } from './weather/Weather';
 
 /** How long the controls stay up after the screen is touched. */
 const CONTROLS_IDLE_MS = 4_000;
+
+/**
+ * Near enough to square that two blocks side by side, or stacked, would each
+ * be left with half of a small screen.
+ */
+const SQUARE_SCREEN = '(min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4)';
 
 /**
  * Three states rather than a flag, because on the way out the settings are
@@ -31,12 +40,14 @@ export function Dashboard() {
     showClock,
     showDate,
     showWeather,
+    showForecast,
     showCalendar,
     showDebug,
     clockType,
     controlsSeen,
   } = settings.value;
   const [settingsState, setSettingsState] = useState<SettingsState>('closed');
+  const single = useMediaQuery(SQUARE_SCREEN);
 
   /*
    * The corner controls rest almost invisible, which suits a screen that is
@@ -79,8 +90,43 @@ export function Dashboard() {
       </div>
     );
 
+  const faces: Face[] = [];
+
+  if (single) {
+    if (showClock) {
+      faces.push({ id: 'clock', content: <Clock /> });
+    }
+
+    if (showCalendar) {
+      faces.push({
+        id: 'calendar',
+        content: (
+          <>
+            {date}
+            {calendar}
+          </>
+        ),
+      });
+    }
+
+    if (showWeather || showForecast) {
+      faces.push({
+        id: 'weather',
+        content: (
+          <>
+            {weather}
+            {forecast}
+            <Footer />
+          </>
+        ),
+      });
+    }
+  }
+
+  const home: FaceId | undefined = faces[0]?.id;
+
   return (
-    <div class="dashboard">
+    <div class="dashboard" data-layout={single ? 'single' : 'grid'}>
       <ThemeBackdrop />
       <Background />
 
@@ -92,22 +138,26 @@ export function Dashboard() {
         future rotation to take, without the two overwriting each other.
       */}
       <div class="pixel-shift">
-        <div class="dashboard__widgets">
-          {clockType === 'analog' ? (
-            <>
-              {clock}
-              {stack}
-            </>
-          ) : (
-            <>
-              {stack}
-              {calendar}
-            </>
-          )}
-        </div>
+        {single ? (
+          home && <SingleFaceView faces={faces} current={home} />
+        ) : (
+          <div class="dashboard__widgets">
+            {clockType === 'analog' ? (
+              <>
+                {clock}
+                {stack}
+              </>
+            ) : (
+              <>
+                {stack}
+                {calendar}
+              </>
+            )}
+          </div>
+        )}
       </div>
 
-      <Footer />
+      {!single && <Footer />}
 
       {/*
         Hidden while the settings are open: it would cover the rows behind it.
