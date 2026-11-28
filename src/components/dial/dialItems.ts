@@ -1,3 +1,4 @@
+import { LOCALE_SETTINGS } from '../../lib/i18n';
 import { THEMES } from '../../lib/theme';
 import { settingsText } from '../../state/locale';
 import { settings, updateSettings } from '../../state/settings';
@@ -111,9 +112,35 @@ function clockItems(): DialItem[] {
   return items;
 }
 
+/**
+ * In both languages whichever is in effect, so that someone who cannot read
+ * the current one can still find the way to change it.
+ */
+const LANGUAGE_LABEL = '言語 / Language';
+
+function languageItem(): DialItem {
+  return {
+    key: 'language',
+    label: LANGUAGE_LABEL,
+    options: LOCALE_SETTINGS.map((value) => ({
+      value,
+      label: settingsText(`language.${value}`),
+    })),
+    get: () => settings.value.locale,
+    set: (value) => {
+      const locale = LOCALE_SETTINGS.find((setting) => setting === value);
+
+      if (locale) {
+        updateSettings({ locale, settingsLocale: locale });
+      }
+    },
+  };
+}
+
 export function dialCategories(): DialCategory[] {
   return [
     { key: 'clock', label: settingsText('section.clock'), items: clockItems() },
     { key: 'theme', label: settingsText('section.theme'), items: [themeItem()] },
+    { key: 'language', label: LANGUAGE_LABEL, items: [languageItem()] },
   ];
 }
