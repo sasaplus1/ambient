@@ -12,6 +12,7 @@ import { Calendar } from './Calendar';
 import { Clock } from './clock/Clock';
 import { DateDisplay } from './DateDisplay';
 import { DebugOverlay } from './debug/DebugOverlay';
+import { DialSettings } from './dial/DialSettings';
 import { SettingsButton } from './settings/SettingsButton';
 import { SettingsOverlay } from './settings/SettingsOverlay';
 import { type Face, SingleFaceView } from './SingleFaceView';
@@ -163,8 +164,8 @@ export function Dashboard() {
             <SingleFaceView
               faces={faces}
               home={home}
-              onTap={() => setFaceMenuOpen(true)}
               paused={settingsState !== 'closed'}
+              onTap={() => setFaceMenuOpen(true)}
             />
           )
         ) : (
@@ -193,7 +194,11 @@ export function Dashboard() {
       */}
       {showDebug && settingsState === 'closed' && <DebugOverlay />}
 
-      {settingsState !== 'closed' && (
+      {settingsState !== 'closed' && single && (
+        <DialSettings onClose={() => setSettingsState('closed')} />
+      )}
+
+      {settingsState !== 'closed' && !single && (
         <SettingsOverlay
           closing={settingsState === 'closing'}
           onClose={() => setSettingsState('closing')}

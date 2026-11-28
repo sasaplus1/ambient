@@ -1,0 +1,132 @@
+.dial-settings {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--scrim);
+  color: var(--fg);
+
+  touch-action: none;
+  user-select: none;
+}
+
+/*
+ * Choosing a value applies it at once, so the face behind is the preview.
+ * Only the band the options sit on is dimmed, to keep them readable.
+ */
+.dial-settings[data-level='value'] {
+  background: none;
+}
+
+.dial {
+  position: relative;
+
+  width: min(100vw, 100dvh);
+  height: min(100vw, 100dvh);
+
+  border-radius: 50%;
+  container-type: size;
+}
+
+.dial-settings[data-level='value'] .dial {
+  background: radial-gradient(
+    circle closest-side,
+    transparent 72%,
+    var(--scrim) 74%
+  );
+}
+
+.dial__option {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%) rotate(var(--angle))
+    translateY(var(--dial-radius)) rotate(calc(-1 * var(--angle)));
+}
+
+.dial__option[data-shape='label'] {
+  --dial-radius: -36cqmin;
+
+  padding: 1.6cqmin 3cqmin;
+
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 4.6cqmin;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dial__option[data-shape='dot'] {
+  --dial-radius: -44cqmin;
+
+  width: 3cqmin;
+  height: 3cqmin;
+
+  border-radius: 50%;
+  background: var(--fg-tertiary);
+}
+
+.dial__option[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.dial__option[data-shape='dot'][aria-pressed='true'] {
+  width: 5cqmin;
+  height: 5cqmin;
+}
+
+.dial__centre {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3cqmin;
+
+  width: 48cqmin;
+
+  text-align: center;
+}
+
+.dial__title {
+  color: var(--fg-secondary);
+  font-size: 5cqmin;
+}
+
+.dial__value {
+  font-size: 7cqmin;
+  font-weight: 500;
+}
+
+.dial__actions {
+  display: flex;
+  gap: 2.5cqmin;
+}
+
+.dial__action {
+  padding: 2cqmin 4cqmin;
+
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 4.2cqmin;
+  line-height: 1;
+}
+
+.dial__action[data-primary='true'] {
+  border-color: transparent;
+  background: var(--accent);
+  color: #ffffff;
+}
