@@ -201,6 +201,13 @@ body {
     visibility 0s;
 }
 
+/* Thick enough that the clock's hands do not run through the words */
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .face-menu {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  }
+}
+
 .face-menu__backdrop {
   position: absolute;
   inset: 0;
