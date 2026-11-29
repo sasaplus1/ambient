@@ -107,7 +107,6 @@ export function DialSettings({ onClose }: DialSettingsProps) {
         ))}
 
         <div class="dial__centre">
-          <p class="dial__title">{settingsText('settings.title')}</p>
           <div class="dial__actions">
             <ActionButton
               icon="close"
