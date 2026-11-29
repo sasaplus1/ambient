@@ -4,9 +4,16 @@ import { settingsText } from '../../state/locale';
 import { settings, updateSettings } from '../../state/settings';
 import type { Settings } from '../../types';
 
+export type DialSwatch = {
+  bg: string;
+  gradient?: string;
+  fg: string;
+};
+
 export type DialOption = {
   value: string;
   label: string;
+  swatch?: DialSwatch;
 };
 
 export type DialItem = {
@@ -67,7 +74,11 @@ function themeItem(): DialItem {
     label: settingsText('section.theme'),
     options: [
       { value: SCHEDULED, label: settingsText('themeMode.schedule') },
-      ...THEMES.map((theme) => ({ value: theme.id, label: theme.label })),
+      ...THEMES.map(({ id, label, colors: { bg, gradient, fg } }) => ({
+        value: id,
+        label,
+        swatch: gradient ? { bg, gradient, fg } : { bg, fg },
+      })),
     ],
     get: () =>
       settings.value.themeMode === 'schedule' ? SCHEDULED : settings.value.theme,

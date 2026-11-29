@@ -208,7 +208,15 @@ export function DialSettings({ onClose }: DialSettingsProps) {
             data-shape={asDots ? 'dot' : 'label'}
             aria-pressed={level.kind === 'value' ? option.value === selected : undefined}
             aria-label={asDots ? option.label : undefined}
-            style={{ '--angle': `${optionAngle(index, options.length)}deg` }}
+            data-swatch={option.swatch !== undefined}
+            style={{
+              '--angle': `${optionAngle(index, options.length)}deg`,
+              ...(option.swatch && {
+                '--swatch-bg': option.swatch.bg,
+                '--swatch-gradient': option.swatch.gradient ?? 'none',
+                '--swatch-fg': option.swatch.fg,
+              }),
+            }}
             onClick={() => pick(option.value)}
           >
             {!asDots && option.label}

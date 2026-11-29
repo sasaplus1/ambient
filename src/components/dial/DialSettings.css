@@ -104,6 +104,25 @@
   background: var(--accent);
 }
 
+/* A theme is told apart by its colours, so its dot is painted with them */
+.dial__option[data-shape='dot'][data-swatch='true']::before {
+  width: 4cqmin;
+  height: 4cqmin;
+
+  border: 0.5cqmin solid var(--swatch-fg);
+  background-color: var(--swatch-bg);
+  background-image: var(--swatch-gradient);
+}
+
+.dial__option[data-shape='dot'][data-swatch='true'][aria-pressed='true']::before {
+  width: 6.4cqmin;
+  height: 6.4cqmin;
+
+  box-shadow:
+    0 0 0 0.6cqmin var(--bg),
+    0 0 0 1.2cqmin var(--accent);
+}
+
 .dial__centre {
   position: absolute;
   top: 50%;
