@@ -51,7 +51,11 @@ export function DialSettings({ onClose }: DialSettingsProps) {
     const category = findCategory(level.category);
 
     return (
-      <div class="dial-settings" data-level={level.kind}>
+      <div
+        class="dial-settings"
+        data-level={level.kind}
+        data-category={level.category}
+      >
         <div class="dial">
           <div class="dial__panel">
             <p class="dial__title">{category?.label}</p>

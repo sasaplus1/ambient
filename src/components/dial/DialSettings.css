@@ -121,6 +121,12 @@
   }
 }
 
+/* Each swatch is a solid tile that reads on any face, so the face can show through */
+.dial-settings[data-category='theme'] .dial__panel {
+  background: none;
+  backdrop-filter: none;
+}
+
 .dial__body {
   flex: 1;
   align-self: stretch;
