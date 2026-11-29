@@ -87,7 +87,6 @@ export function DialSettings({ onClose, onFace }: DialSettingsProps) {
       <div
         class="dial-settings"
         data-level={level.kind}
-        data-category={level.category}
         data-peeking={peeking}
       >
         <div class="dial">
