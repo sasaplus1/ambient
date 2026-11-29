@@ -1,7 +1,9 @@
+import { ADJACENT_DAYS, WEEK_STARTS } from '../../lib/calendar';
+import { DATE_FORMATS, formatDate } from '../../lib/dateFormat';
 import { LOCALE_SETTINGS } from '../../lib/i18n';
 import { bandStartHour, TIME_BANDS, type TimeBand } from '../../lib/schedule';
 import { THEMES } from '../../lib/theme';
-import { settingsText } from '../../state/locale';
+import { displayLocale, settingsText } from '../../state/locale';
 import { settings, updateSettings } from '../../state/settings';
 import type { Settings } from '../../types';
 
@@ -144,6 +146,59 @@ function clockItems(): DialItem[] {
 }
 
 /**
+ * The date rides on the calendar's face in the single-face layout, so it is
+ * set here, and only while that face is shown.
+ *
+ * Each format is labelled with today as it would read, in the dashboard's
+ * language rather than the settings', since that is what the face will say.
+ */
+function calendarItems(): DialItem[] {
+  const show = toggleItem('showCalendar', settingsText('dial.showCalendar'));
+
+  if (!settings.value.showCalendar) {
+    return [show];
+  }
+
+  const items = [
+    show,
+    choiceItem(
+      'weekStart',
+      settingsText('calendar.weekStart'),
+      WEEK_STARTS.map((value) => ({
+        value,
+        label: settingsText(`weekStart.${value}`),
+      })),
+    ),
+    choiceItem(
+      'adjacentDays',
+      settingsText('calendar.adjacentDays'),
+      ADJACENT_DAYS.map((value) => ({
+        value,
+        label: settingsText(`adjacentDays.${value}`),
+      })),
+    ),
+    toggleItem('showDate', settingsText('dial.showDate')),
+  ];
+
+  if (settings.value.showDate) {
+    const today = new Date();
+
+    items.push(
+      choiceItem(
+        'dateFormat',
+        settingsText('date.format'),
+        DATE_FORMATS.map((value) => ({
+          value,
+          label: formatDate(displayLocale.value, value, today),
+        })),
+      ),
+    );
+  }
+
+  return items;
+}
+
+/**
  * In both languages whichever is in effect, so that someone who cannot read
  * the current one can still find the way to change it.
  */
@@ -176,6 +231,12 @@ export function dialCategories(): DialCategory[] {
       label: settingsText('section.clock'),
       icon: 'clock',
       items: clockItems(),
+    },
+    {
+      key: 'calendar',
+      label: settingsText('section.calendar'),
+      icon: 'calendar',
+      items: calendarItems(),
     },
     {
       key: 'theme',
