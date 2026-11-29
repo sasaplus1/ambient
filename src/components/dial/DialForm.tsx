@@ -102,10 +102,13 @@ function Row({ item, labelled }: RowProps) {
   );
 }
 
-/** A lone item goes without its name, which the panel's title already gives. */
+/**
+ * A lone item goes without its name, which the panel's title already gives,
+ * and sits centred under that title instead.
+ */
 export function DialForm({ items }: { items: readonly DialItem[] }) {
   return (
-    <div class="dial-form">
+    <div class="dial-form" data-lone={items.length === 1}>
       {items.map((item) => (
         <Row key={item.key} item={item} labelled={items.length > 1} />
       ))}

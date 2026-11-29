@@ -29,6 +29,10 @@
   gap: 1.6cqmin;
 }
 
+.dial-form[data-lone='true'] .dial-form__choices {
+  justify-content: center;
+}
+
 .dial-form__choice {
   padding: 1.6cqmin 3cqmin;
 
