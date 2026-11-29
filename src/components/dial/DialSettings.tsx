@@ -1,6 +1,7 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 
 import { optionAngle } from '../../lib/dial';
+import type { FaceId } from '../../lib/faces';
 import { settingsText } from '../../state/locale';
 import { settings } from '../../state/settings';
 import type { Settings } from '../../types';
@@ -13,6 +14,8 @@ import './DialSettings.css';
 
 type DialSettingsProps = {
   onClose: () => void;
+  /** Told which face the open category changes, or undefined for none */
+  onFace?: (face: FaceId | undefined) => void;
 };
 
 type Level =
@@ -44,8 +47,14 @@ function findCategory(key: string): DialCategory | undefined {
   return dialCategories().find((category) => category.key === key);
 }
 
-export function DialSettings({ onClose }: DialSettingsProps) {
+export function DialSettings({ onClose, onFace }: DialSettingsProps) {
   const [level, setLevel] = useState<Level>({ kind: 'categories' });
+  const face =
+    level.kind === 'form' ? findCategory(level.category)?.face : undefined;
+
+  useEffect(() => {
+    onFace?.(face);
+  }, [face, onFace]);
 
   if (level.kind === 'form') {
     const category = findCategory(level.category);

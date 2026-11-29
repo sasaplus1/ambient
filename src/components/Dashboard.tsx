@@ -53,6 +53,7 @@ export function Dashboard() {
   const [settingsState, setSettingsState] = useState<SettingsState>('closed');
   const single = useMediaQuery(SQUARE_SCREEN);
   const [faceMenuOpen, setFaceMenuOpen] = useState(false);
+  const [settingsFace, setSettingsFace] = useState<FaceId>();
 
   useEffect(() => {
     if (!faceMenuOpen) {
@@ -165,6 +166,7 @@ export function Dashboard() {
               faces={faces}
               home={home}
               paused={settingsState !== 'closed'}
+              shown={settingsState === 'closed' ? undefined : settingsFace}
               onTap={() => setFaceMenuOpen(true)}
             />
           )
@@ -195,7 +197,10 @@ export function Dashboard() {
       {showDebug && settingsState === 'closed' && <DebugOverlay />}
 
       {settingsState !== 'closed' && single && (
-        <DialSettings onClose={() => setSettingsState('closed')} />
+        <DialSettings
+          onClose={() => setSettingsState('closed')}
+          onFace={setSettingsFace}
+        />
       )}
 
       {settingsState !== 'closed' && !single && (

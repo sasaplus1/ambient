@@ -14,6 +14,8 @@ type SingleFaceViewProps = {
   faces: readonly Face[];
   home: FaceId;
   paused: boolean;
+  /** Shown in place of whatever the rotation and swipes have chosen, while set */
+  shown?: FaceId | undefined;
   onTap: () => void;
 };
 
@@ -35,6 +37,7 @@ export function SingleFaceView({
   faces,
   home,
   paused,
+  shown,
   onTap,
 }: SingleFaceViewProps) {
   const [selected, setSelected] = useState<Selection>({
@@ -47,6 +50,7 @@ export function SingleFaceView({
   const ids = faces.map((face) => face.id);
   const current = ids.includes(selected.face) ? selected.face : home;
   const idsKey = ids.join();
+  const visible = shown && ids.includes(shown) ? shown : current;
 
   useEffect(() => {
     if (paused) {
@@ -117,7 +121,7 @@ export function SingleFaceView({
     >
       <div class="single-face">
         {faces.map(({ id, content }) => {
-          const active = id === current;
+          const active = id === visible;
 
           return (
             <section

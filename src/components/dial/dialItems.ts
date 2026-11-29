@@ -1,5 +1,6 @@
 import { ADJACENT_DAYS, WEEK_STARTS } from '../../lib/calendar';
 import { DATE_FORMATS, formatDate } from '../../lib/dateFormat';
+import type { FaceId } from '../../lib/faces';
 import { LOCALE_SETTINGS } from '../../lib/i18n';
 import { bandStartHour, TIME_BANDS, type TimeBand } from '../../lib/schedule';
 import { THEMES } from '../../lib/theme';
@@ -36,6 +37,8 @@ export type DialCategory = {
   key: string;
   label: string;
   icon: DialIconName;
+  /** The face whose look the category changes, to be shown while it is set */
+  face?: FaceId;
   items: readonly DialItem[];
 };
 
@@ -230,12 +233,14 @@ export function dialCategories(): DialCategory[] {
       key: 'clock',
       label: settingsText('section.clock'),
       icon: 'clock',
+      face: 'clock',
       items: clockItems(),
     },
     {
       key: 'calendar',
       label: settingsText('section.calendar'),
       icon: 'calendar',
+      face: 'calendar',
       items: calendarItems(),
     },
     {
