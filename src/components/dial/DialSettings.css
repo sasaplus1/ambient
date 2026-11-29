@@ -111,6 +111,11 @@
 
 /* A black scrim turns a light theme to mud; its own colour does not */
 @supports (color: color-mix(in srgb, red 50%, transparent)) {
+  /* Thick enough that the clock's hands do not run through the words */
+  .dial-settings[data-level='categories'] {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  }
+
   .dial__panel {
     background: color-mix(in srgb, var(--bg) 82%, transparent);
   }
