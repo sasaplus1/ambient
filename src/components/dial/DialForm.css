@@ -89,6 +89,24 @@
   gap: 1.6cqmin;
 }
 
+/* One row per time of day, so that five of them still fit on the panel */
+.dial-form__swatches[data-layout='strip'] {
+  position: relative;
+
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 10cqmin;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+
+  /* Room for the outline of the chosen swatch, which the scroll box would clip */
+  padding: 1.4cqmin;
+  margin: -1.4cqmin;
+
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+
 /* A theme is told apart by its colours, so each is shown in them */
 .dial-form__swatch {
   aspect-ratio: 1;

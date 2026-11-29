@@ -127,6 +127,14 @@
   backdrop-filter: none;
 }
 
+/* With no veil behind them, the words need a ground of their own against the hands */
+.dial-settings[data-category='theme'] :is(.dial__title, .dial-form__label) {
+  text-shadow:
+    0 0 0.6cqmin var(--bg),
+    0 0 1.2cqmin var(--bg),
+    0 0 2cqmin var(--bg);
+}
+
 .dial__body {
   flex: 1;
   align-self: stretch;

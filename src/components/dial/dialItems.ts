@@ -1,4 +1,5 @@
 import { LOCALE_SETTINGS } from '../../lib/i18n';
+import { bandStartHour, TIME_BANDS, type TimeBand } from '../../lib/schedule';
 import { THEMES } from '../../lib/theme';
 import { settingsText } from '../../state/locale';
 import { settings, updateSettings } from '../../state/settings';
@@ -18,7 +19,7 @@ export type DialOption = {
   swatch?: DialSwatch;
 };
 
-export type DialControl = 'choice' | 'toggle' | 'swatches';
+export type DialControl = 'choice' | 'toggle' | 'swatches' | 'strip';
 
 export type DialItem = {
   key: string;
@@ -66,35 +67,48 @@ function toggleItem(key: BooleanKey, label: string): DialItem {
   };
 }
 
-const SCHEDULED = 'schedule';
+function themeOptions(): DialOption[] {
+  return THEMES.map(({ id, label, colors: { bg, gradient, fg } }) => ({
+    value: id,
+    label,
+    swatch: gradient ? { bg, gradient, fg } : { bg, fg },
+  }));
+}
 
-/**
- * One item for what the panel splits into a mode and a palette: picking a
- * palette while the mode is still "time of day" would change nothing on the
- * screen, which is the whole of what the dial is meant to show.
- */
-function themeItem(): DialItem {
+function bandItem(band: TimeBand): DialItem {
   return {
-    key: 'theme',
-    label: settingsText('section.theme'),
-    control: 'swatches',
-    options: [
-      { value: SCHEDULED, label: settingsText('themeMode.schedule') },
-      ...THEMES.map(({ id, label, colors: { bg, gradient, fg } }) => ({
-        value: id,
-        label,
-        swatch: gradient ? { bg, gradient, fg } : { bg, fg },
-      })),
-    ],
-    get: () =>
-      settings.value.themeMode === 'schedule' ? SCHEDULED : settings.value.theme,
+    key: `schedule.${band}`,
+    label: `${settingsText(`timeBand.${band}`)} ${bandStartHour(band)}:00-`,
+    control: 'strip',
+    options: themeOptions(),
+    get: () => settings.value.schedule[band],
     set: (value) =>
-      updateSettings(
-        value === SCHEDULED
-          ? { themeMode: 'schedule' }
-          : { themeMode: 'fixed', theme: value },
-      ),
+      updateSettings({ schedule: { ...settings.value.schedule, [band]: value } }),
   };
+}
+
+/** Only the palettes the chosen mode uses, since the others would change nothing */
+function themeItems(): DialItem[] {
+  const mode = choiceItem('themeMode', settingsText('dial.themeMode'), [
+    { value: 'fixed', label: settingsText('themeMode.fixed') },
+    { value: 'schedule', label: settingsText('dial.themeByBand') },
+  ]);
+
+  if (settings.value.themeMode === 'schedule') {
+    return [mode, ...TIME_BANDS.map(bandItem)];
+  }
+
+  return [
+    mode,
+    {
+      key: 'theme',
+      label: settingsText('dial.palette'),
+      control: 'swatches',
+      options: themeOptions(),
+      get: () => settings.value.theme,
+      set: (value) => updateSettings({ theme: value }),
+    },
+  ];
 }
 
 function clockItems(): DialItem[] {
@@ -167,7 +181,7 @@ export function dialCategories(): DialCategory[] {
       key: 'theme',
       label: settingsText('section.theme'),
       icon: 'palette',
-      items: [themeItem()],
+      items: themeItems(),
     },
     {
       key: 'language',

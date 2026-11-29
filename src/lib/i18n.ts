@@ -55,6 +55,9 @@ const DICTIONARY = {
   'settings.previewHide': { ja: 'プレビューを閉じる', en: 'Hide preview' },
 
   'dial.done': { ja: '決定', en: 'Done' },
+  'dial.themeMode': { ja: '切り替え', en: 'Switching' },
+  'dial.themeByBand': { ja: '時間帯ごと', en: 'By time of day' },
+  'dial.palette': { ja: '配色', en: 'Palette' },
   'dial.cancel': { ja: 'やめる', en: 'Cancel' },
 
   'section.clock': { ja: '時計', en: 'Clock' },

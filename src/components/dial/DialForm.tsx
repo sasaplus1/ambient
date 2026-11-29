@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef } from 'preact/hooks';
+
 import type { DialItem, DialOption } from './dialItems';
 
 import './DialForm.css';
@@ -26,38 +28,50 @@ function Choices({ options, selected, onSelect }: ChoicesProps) {
   );
 }
 
-function Swatches({ options, selected, onSelect }: ChoicesProps) {
-  const plain = options.filter(({ swatch }) => !swatch);
+type SwatchesProps = ChoicesProps & {
+  layout: 'grid' | 'strip';
+};
+
+function Swatches({ options, selected, onSelect, layout }: SwatchesProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const first = useRef({
+    strip: layout === 'strip',
+    index: options.findIndex(({ value }) => value === selected),
+  });
+
+  useLayoutEffect(() => {
+    const { strip, index } = first.current;
+    const box = ref.current;
+    const swatch = box?.children[index];
+
+    if (strip && box && swatch instanceof HTMLElement) {
+      box.scrollLeft = swatch.offsetLeft - (box.clientWidth - swatch.offsetWidth) / 2;
+    }
+  }, []);
 
   return (
-    <>
-      {plain.length > 0 && (
-        <Choices options={plain} selected={selected} onSelect={onSelect} />
-      )}
-      <div class="dial-form__swatches">
-        {options.map(
-          ({ value, label, swatch }) =>
-            swatch && (
-              <button
-                key={value}
-                type="button"
-                class="dial-form__swatch"
-                aria-pressed={value === selected}
-                aria-label={label}
-                title={label}
-                style={{
-                  backgroundColor: swatch.bg,
-                  backgroundImage: swatch.gradient ?? 'none',
-                  color: swatch.fg,
-                }}
-                onClick={() => onSelect(value)}
-              >
-                Aa
-              </button>
-            ),
-        )}
-      </div>
-    </>
+    <div class="dial-form__swatches" data-layout={layout} ref={ref}>
+      {options.map(({ value, label, swatch }) => (
+        <button
+          key={value}
+          type="button"
+          class="dial-form__swatch"
+          aria-pressed={value === selected}
+          aria-label={label}
+          title={label}
+          style={
+            swatch && {
+              backgroundColor: swatch.bg,
+              backgroundImage: swatch.gradient ?? 'none',
+              color: swatch.fg,
+            }
+          }
+          onClick={() => onSelect(value)}
+        >
+          Aa
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -92,12 +106,19 @@ function Row({ item, labelled }: RowProps) {
     );
   }
 
-  const Control = item.control === 'swatches' ? Swatches : Choices;
+  const props = { options: item.options, selected, onSelect: select };
 
   return (
     <div class="dial-form__row">
       {labelled && <span class="dial-form__label">{item.label}</span>}
-      <Control options={item.options} selected={selected} onSelect={select} />
+      {item.control === 'choice' ? (
+        <Choices {...props} />
+      ) : (
+        <Swatches
+          {...props}
+          layout={item.control === 'strip' ? 'strip' : 'grid'}
+        />
+      )}
     </div>
   );
 }
