@@ -1,17 +1,13 @@
-import { useRef, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 
-import { optionAngle, optionAt } from '../../lib/dial';
+import { optionAngle } from '../../lib/dial';
 import { settingsText } from '../../state/locale';
 import { settings } from '../../state/settings';
 import type { Settings } from '../../types';
 
 import { DialIcon, type DialIconName } from './DialIcon';
-import {
-  type DialCategory,
-  type DialItem,
-  type DialOption,
-  dialCategories,
-} from './dialItems';
+import { DialForm } from './DialForm';
+import { type DialCategory, dialCategories } from './dialItems';
 
 import './DialSettings.css';
 
@@ -21,11 +17,7 @@ type DialSettingsProps = {
 
 type Level =
   | { kind: 'categories' }
-  | { kind: 'items'; category: string }
-  | { kind: 'value'; category: string; item: string; before: Settings };
-
-/** Inside this fraction of the radius a drag is a press on the centre, not a turn. */
-const RIM_FROM = 0.55;
+  | { kind: 'form'; category: string; before: Settings };
 
 type ActionButtonProps = {
   icon: DialIconName;
@@ -52,215 +44,76 @@ function findCategory(key: string): DialCategory | undefined {
   return dialCategories().find((category) => category.key === key);
 }
 
-function findItem(category: string, key: string): DialItem | undefined {
-  return findCategory(category)?.items.find((item) => item.key === key);
-}
-
 export function DialSettings({ onClose }: DialSettingsProps) {
   const [level, setLevel] = useState<Level>({ kind: 'categories' });
-  const dialRef = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
 
-  const enterItem = (category: string, item: DialItem) => {
-    setLevel({
-      kind: 'value',
-      category,
-      item: item.key,
-      before: settings.value,
-    });
-  };
-
-  const enterCategory = (category: DialCategory) => {
-    const [only] = category.items;
-
-    if (category.items.length === 1 && only) {
-      enterItem(category.key, only);
-    } else {
-      setLevel({ kind: 'items', category: category.key });
-    }
-  };
-
-  const leaveValue = (category: string) => {
-    const items = findCategory(category)?.items ?? [];
-
-    setLevel(
-      items.length > 1 ? { kind: 'items', category } : { kind: 'categories' },
-    );
-  };
-
-  let title = settingsText('settings.title');
-  let options: readonly DialOption[] = [];
-  let selected = '';
-  let pick: (value: string) => void = () => {};
-
-  if (level.kind === 'categories') {
-    const categories = dialCategories();
-
-    options = categories.map(({ key, label, icon }) => ({
-      value: key,
-      label,
-      icon,
-    }));
-    pick = (value) => {
-      const category = categories.find(({ key }) => key === value);
-
-      if (category) {
-        enterCategory(category);
-      }
-    };
-  } else if (level.kind === 'items') {
+  if (level.kind === 'form') {
     const category = findCategory(level.category);
-    const items = category?.items ?? [];
 
-    title = category?.label ?? title;
-    options = items.map(({ key, label, icon }) => ({
-      value: key,
-      label,
-      icon,
-    }));
-    pick = (value) => {
-      const item = items.find(({ key }) => key === value);
-
-      if (item) {
-        enterItem(level.category, item);
-      }
-    };
-  } else {
-    const item = findItem(level.category, level.item);
-
-    title = item?.label ?? title;
-    options = item?.options ?? [];
-    selected = item?.get() ?? '';
-    pick = (value) => item?.set(value);
+    return (
+      <div class="dial-settings" data-level={level.kind}>
+        <div class="dial">
+          <div class="dial__panel">
+            <p class="dial__title">{category?.label}</p>
+            <div class="dial__body" key={level.category}>
+              <DialForm items={category?.items ?? []} />
+            </div>
+            <div class="dial__actions">
+              <ActionButton
+                icon="close"
+                label={settingsText('dial.cancel')}
+                onClick={() => {
+                  settings.value = level.before;
+                  setLevel({ kind: 'categories' });
+                }}
+              />
+              <ActionButton
+                icon="done"
+                label={settingsText('dial.done')}
+                primary
+                onClick={() => setLevel({ kind: 'categories' })}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   }
 
-  const asDots = level.kind === 'value';
-  const selectedLabel = options.find(({ value }) => value === selected)?.label;
-
-  const pickAt = (event: PointerEvent): boolean => {
-    const dial = dialRef.current;
-
-    if (!dial) {
-      return false;
-    }
-
-    const rect = dial.getBoundingClientRect();
-    const radius = rect.width / 2;
-    const dx = event.clientX - (rect.left + radius);
-    const dy = event.clientY - (rect.top + radius);
-
-    if (Math.hypot(dx, dy) < radius * RIM_FROM) {
-      return false;
-    }
-
-    const option = options[optionAt(dx, dy, options.length)];
-
-    if (option && option.value !== selected) {
-      pick(option.value);
-    }
-
-    return true;
-  };
-
-  const onPointerDown = (event: PointerEvent) => {
-    if (level.kind !== 'value' || !pickAt(event)) {
-      return;
-    }
-
-    dragging.current = true;
-    (event.currentTarget as Element).setPointerCapture(event.pointerId);
-  };
-
-  const onPointerMove = (event: PointerEvent) => {
-    if (dragging.current) {
-      pickAt(event);
-    }
-  };
-
-  const endDrag = () => {
-    dragging.current = false;
-  };
+  const categories = dialCategories();
 
   return (
     <div class="dial-settings" data-level={level.kind}>
-      <div
-        class="dial"
-        ref={dialRef}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-      >
-        {asDots && <div class="dial__string" />}
-
-        {options.map((option, index) => (
+      <div class="dial">
+        {categories.map((category, index) => (
           <button
-            key={option.value}
+            key={category.key}
             type="button"
             class="dial__option"
-            data-shape={asDots ? 'dot' : 'icon'}
-            aria-pressed={level.kind === 'value' ? option.value === selected : undefined}
-            aria-label={asDots ? option.label : undefined}
-            data-swatch={option.swatch !== undefined}
-            style={{
-              '--angle': `${optionAngle(index, options.length)}deg`,
-              ...(option.swatch && {
-                '--swatch-bg': option.swatch.bg,
-                '--swatch-gradient': option.swatch.gradient ?? 'none',
-                '--swatch-fg': option.swatch.fg,
-              }),
-            }}
-            onClick={() => pick(option.value)}
+            style={{ '--angle': `${optionAngle(index, categories.length)}deg` }}
+            onClick={() =>
+              setLevel({
+                kind: 'form',
+                category: category.key,
+                before: settings.value,
+              })
+            }
           >
-            {!asDots && (
-              <>
-                <span class="dial__icon">
-                  {option.icon && <DialIcon name={option.icon} />}
-                </span>
-                <span class="dial__label">{option.label}</span>
-              </>
-            )}
+            <span class="dial__icon">
+              <DialIcon name={category.icon} />
+            </span>
+            <span class="dial__label">{category.label}</span>
           </button>
         ))}
 
         <div class="dial__centre">
-          <p class="dial__title">{title}</p>
-          {level.kind === 'value' && (
-            <p class="dial__value">{selectedLabel}</p>
-          )}
+          <p class="dial__title">{settingsText('settings.title')}</p>
           <div class="dial__actions">
-            {level.kind === 'categories' && (
-              <ActionButton
-                icon="close"
-                label={settingsText('settings.close')}
-                onClick={onClose}
-              />
-            )}
-            {level.kind === 'items' && (
-              <ActionButton
-                icon="back"
-                label={settingsText('dial.back')}
-                onClick={() => setLevel({ kind: 'categories' })}
-              />
-            )}
-            {level.kind === 'value' && (
-              <>
-                <ActionButton
-                  icon="close"
-                  label={settingsText('dial.cancel')}
-                  onClick={() => {
-                    settings.value = level.before;
-                    leaveValue(level.category);
-                  }}
-                />
-                <ActionButton
-                  icon="done"
-                  label={settingsText('dial.done')}
-                  primary
-                  onClick={() => leaveValue(level.category)}
-                />
-              </>
-            )}
+            <ActionButton
+              icon="close"
+              label={settingsText('settings.close')}
+              onClick={onClose}
+            />
           </div>
         </div>
       </div>

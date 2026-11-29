@@ -15,14 +15,15 @@ export type DialSwatch = {
 export type DialOption = {
   value: string;
   label: string;
-  icon?: DialIconName;
   swatch?: DialSwatch;
 };
+
+export type DialControl = 'choice' | 'toggle' | 'swatches';
 
 export type DialItem = {
   key: string;
   label: string;
-  icon: DialIconName;
+  control: DialControl;
   options: readonly DialOption[];
   get: () => string;
   set: (value: string) => void;
@@ -42,32 +43,24 @@ type BooleanKey = {
 function choiceItem<K extends keyof Settings>(
   key: K,
   label: string,
-  icon: DialIconName,
   options: readonly DialOption[],
 ): DialItem {
   return {
     key,
     label,
-    icon,
+    control: 'choice',
     options,
     get: () => String(settings.value[key]),
     set: (value) => updateSettings({ [key]: value } as Partial<Settings>),
   };
 }
 
-function toggleItem(
-  key: BooleanKey,
-  label: string,
-  icon: DialIconName,
-): DialItem {
+function toggleItem(key: BooleanKey, label: string): DialItem {
   return {
     key,
     label,
-    icon,
-    options: [
-      { value: 'true', label: settingsText('dial.on') },
-      { value: 'false', label: settingsText('dial.off') },
-    ],
+    control: 'toggle',
+    options: [],
     get: () => String(settings.value[key]),
     set: (value) => updateSettings({ [key]: value === 'true' }),
   };
@@ -84,7 +77,7 @@ function themeItem(): DialItem {
   return {
     key: 'theme',
     label: settingsText('section.theme'),
-    icon: 'palette',
+    control: 'swatches',
     options: [
       { value: SCHEDULED, label: settingsText('themeMode.schedule') },
       ...THEMES.map(({ id, label, colors: { bg, gradient, fg } }) => ({
@@ -106,7 +99,7 @@ function themeItem(): DialItem {
 
 function clockItems(): DialItem[] {
   const items = [
-    choiceItem('clockType', settingsText('clock.type'), 'watch', [
+    choiceItem('clockType', settingsText('clock.type'), [
       { value: 'analog', label: settingsText('clock.analog') },
       { value: 'digital', label: settingsText('clock.digital') },
     ]),
@@ -114,12 +107,12 @@ function clockItems(): DialItem[] {
 
   if (settings.value.clockType === 'analog') {
     items.push(
-      choiceItem('secondHand', settingsText('clock.secondHand'), 'secondHand', [
+      choiceItem('secondHand', settingsText('clock.secondHand'), [
         { value: 'sweep', label: settingsText('secondHand.sweep') },
         { value: 'step', label: settingsText('secondHand.step') },
         { value: 'none', label: settingsText('secondHand.none') },
       ]),
-      choiceItem('analogNumerals', settingsText('clock.dial'), 'numerals', [
+      choiceItem('analogNumerals', settingsText('clock.dial'), [
         { value: 'ticks', label: settingsText('numerals.ticks') },
         { value: 'arabic', label: settingsText('numerals.arabic') },
         { value: 'roman', label: settingsText('numerals.roman') },
@@ -128,8 +121,8 @@ function clockItems(): DialItem[] {
     );
   } else {
     items.push(
-      toggleItem('hour12', settingsText('clock.hour12'), 'hour12'),
-      toggleItem('showSeconds', settingsText('clock.showSeconds'), 'stopwatch'),
+      toggleItem('hour12', settingsText('clock.hour12')),
+      toggleItem('showSeconds', settingsText('clock.showSeconds')),
     );
   }
 
@@ -146,7 +139,7 @@ function languageItem(): DialItem {
   return {
     key: 'language',
     label: LANGUAGE_LABEL,
-    icon: 'globe',
+    control: 'choice',
     options: LOCALE_SETTINGS.map((value) => ({
       value,
       label: settingsText(`language.${value}`),

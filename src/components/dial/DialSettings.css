@@ -13,11 +13,8 @@
   user-select: none;
 }
 
-/*
- * Choosing a value applies it at once, so the face behind is the preview.
- * Only the band the options sit on is dimmed, to keep them readable.
- */
-.dial-settings[data-level='value'] {
+/* What the form changes shows at once, so the face around it is the preview */
+.dial-settings[data-level='form'] {
   background: none;
 }
 
@@ -31,35 +28,12 @@
   container-type: size;
 }
 
-.dial-settings[data-level='value'] .dial {
-  background: radial-gradient(
-    circle closest-side,
-    transparent 50%,
-    var(--scrim) 50%
-  );
-}
-
-.dial__string {
-  position: absolute;
-  inset: 14cqmin;
-
-  border: 0.4cqmin solid var(--fg-tertiary);
-  border-radius: 50%;
-
-  pointer-events: none;
-}
-
 .dial__option {
   position: absolute;
   top: 50%;
   left: 50%;
-
-  transform: translate(-50%, -50%) rotate(var(--angle))
-    translateY(var(--dial-radius)) rotate(calc(-1 * var(--angle)));
-}
-
-.dial__option[data-shape='icon'] {
-  --dial-radius: -35cqmin;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-35cqmin)
+    rotate(calc(-1 * var(--angle)));
 
   display: flex;
   flex-direction: column;
@@ -92,57 +66,6 @@
   white-space: nowrap;
 }
 
-.dial__option[data-shape='dot'] {
-  --dial-radius: -36cqmin;
-
-  display: grid;
-  place-items: center;
-
-  /* The dot is drawn small; the button around it is what a finger has to hit */
-  width: 8cqmin;
-  height: 8cqmin;
-}
-
-.dial__option[data-shape='dot']::before {
-  content: '';
-
-  width: 2.6cqmin;
-  height: 2.6cqmin;
-
-  border-radius: 50%;
-  background: var(--fg-secondary);
-  box-shadow: 0 0 0 0.9cqmin var(--bg);
-  transition:
-    width 150ms ease,
-    height 150ms ease;
-}
-
-.dial__option[data-shape='dot'][aria-pressed='true']::before {
-  width: 4.6cqmin;
-  height: 4.6cqmin;
-
-  background: var(--accent);
-}
-
-/* A theme is told apart by its colours, so its dot is painted with them */
-.dial__option[data-shape='dot'][data-swatch='true']::before {
-  width: 4cqmin;
-  height: 4cqmin;
-
-  border: 0.5cqmin solid var(--swatch-fg);
-  background-color: var(--swatch-bg);
-  background-image: var(--swatch-gradient);
-}
-
-.dial__option[data-shape='dot'][data-swatch='true'][aria-pressed='true']::before {
-  width: 6.4cqmin;
-  height: 6.4cqmin;
-
-  box-shadow:
-    0 0 0 0.6cqmin var(--bg),
-    0 0 0 1.2cqmin var(--accent);
-}
-
 .dial__centre {
   position: absolute;
   top: 50%;
@@ -152,9 +75,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3cqmin;
-
   justify-content: center;
+  gap: 3cqmin;
 
   width: 50cqmin;
   height: 50cqmin;
@@ -163,35 +85,55 @@
   text-align: center;
 }
 
-/* Over the face, which is the preview, the text needs a ground of its own */
-.dial-settings[data-level='value'] .dial__centre {
+/*
+ * The square inscribed in the circle, less a margin. Rounding the corners
+ * keeps them off the rim, where the screen stops.
+ */
+.dial__panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4cqmin;
+
+  width: 72cqmin;
+  height: 72cqmin;
+  padding: 3cqmin 0;
+
+  border-radius: 6cqmin;
   background: var(--scrim);
   backdrop-filter: blur(6px);
 }
 
 /* A black scrim turns a light theme to mud; its own colour does not */
 @supports (color: color-mix(in srgb, red 50%, transparent)) {
-  .dial-settings[data-level='value'] .dial {
-    background: radial-gradient(
-      circle closest-side,
-      transparent 50%,
-      color-mix(in srgb, var(--bg) 55%, transparent) 50%
-    );
+  .dial__panel {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
   }
+}
 
-  .dial-settings[data-level='value'] .dial__centre {
-    background: color-mix(in srgb, var(--bg) 75%, transparent);
-  }
+.dial__body {
+  flex: 1;
+  align-self: stretch;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding: 0 4cqmin;
+
+  /* A row cut off at the bottom edge says there is more; a fade says it plainly */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 6cqmin), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 6cqmin), transparent);
+
+  touch-action: pan-y;
 }
 
 .dial__title {
   color: var(--fg-secondary);
   font-size: 5cqmin;
-}
-
-.dial__value {
-  font-size: 7cqmin;
-  font-weight: 500;
 }
 
 .dial__actions {

@@ -56,9 +56,6 @@ const DICTIONARY = {
 
   'dial.done': { ja: '決定', en: 'Done' },
   'dial.cancel': { ja: 'やめる', en: 'Cancel' },
-  'dial.back': { ja: '戻る', en: 'Back' },
-  'dial.on': { ja: 'オン', en: 'On' },
-  'dial.off': { ja: 'オフ', en: 'Off' },
 
   'section.clock': { ja: '時計', en: 'Clock' },
   'section.date': { ja: '日付', en: 'Date' },
