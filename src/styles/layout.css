@@ -259,7 +259,9 @@ body {
 
 .face-menu .ambient-button,
 .face-menu .settings-button {
+  /* Off the corner offsets the buttons carry for the grid layout */
   position: relative;
+  inset: auto;
 
   width: 4.5rem;
   height: 4.5rem;
