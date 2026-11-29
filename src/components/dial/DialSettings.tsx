@@ -43,12 +43,36 @@ function ActionButton({ icon, label, primary, onClick }: ActionButtonProps) {
   );
 }
 
+function PeekButton({ onPeek }: { onPeek: (peeking: boolean) => void }) {
+  const stop = () => onPeek(false);
+
+  return (
+    <button
+      type="button"
+      class="dial__action dial__peek"
+      aria-label={settingsText('dial.peek')}
+      onPointerDown={(event) => {
+        event.currentTarget.setPointerCapture(event.pointerId);
+        onPeek(true);
+      }}
+      onPointerUp={stop}
+      onPointerCancel={stop}
+      onLostPointerCapture={stop}
+      // A long press would otherwise open the browser's menu over the face
+      onContextMenu={(event) => event.preventDefault()}
+    >
+      <DialIcon name="eye" />
+    </button>
+  );
+}
+
 function findCategory(key: string): DialCategory | undefined {
   return dialCategories().find((category) => category.key === key);
 }
 
 export function DialSettings({ onClose, onFace }: DialSettingsProps) {
   const [level, setLevel] = useState<Level>({ kind: 'categories' });
+  const [peeking, setPeeking] = useState(false);
   const face =
     level.kind === 'form' ? findCategory(level.category)?.face : undefined;
 
@@ -64,6 +88,7 @@ export function DialSettings({ onClose, onFace }: DialSettingsProps) {
         class="dial-settings"
         data-level={level.kind}
         data-category={level.category}
+        data-peeking={peeking}
       >
         <div class="dial">
           <div class="dial__panel">
@@ -72,6 +97,7 @@ export function DialSettings({ onClose, onFace }: DialSettingsProps) {
               <DialForm items={category?.items ?? []} />
             </div>
             <div class="dial__actions">
+              {category?.preview && <PeekButton onPeek={setPeeking} />}
               <ActionButton
                 icon="close"
                 label={settingsText('dial.cancel')}

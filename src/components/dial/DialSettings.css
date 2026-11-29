@@ -150,6 +150,17 @@
   touch-action: pan-y;
 }
 
+/* Held down, the peek button clears the panel away to show the face beneath */
+.dial-settings[data-peeking='true'] .dial__panel {
+  background: none;
+  backdrop-filter: none;
+}
+
+.dial-settings[data-peeking='true']
+  :is(.dial__title, .dial__body, .dial__action:not(.dial__peek)) {
+  opacity: 0;
+}
+
 .dial__title {
   color: var(--fg-secondary);
   font-size: 5cqmin;

@@ -39,6 +39,8 @@ export type DialCategory = {
   icon: DialIconName;
   /** The face whose look the category changes, to be shown while it is set */
   face?: FaceId;
+  /** Whether its changes show on the screen, and so are worth uncovering it for */
+  preview: boolean;
   items: readonly DialItem[];
 };
 
@@ -234,6 +236,7 @@ export function dialCategories(): DialCategory[] {
       label: settingsText('section.clock'),
       icon: 'clock',
       face: 'clock',
+      preview: true,
       items: clockItems(),
     },
     {
@@ -241,18 +244,21 @@ export function dialCategories(): DialCategory[] {
       label: settingsText('section.calendar'),
       icon: 'calendar',
       face: 'calendar',
+      preview: true,
       items: calendarItems(),
     },
     {
       key: 'theme',
       label: settingsText('section.theme'),
       icon: 'palette',
+      preview: true,
       items: themeItems(),
     },
     {
       key: 'language',
       label: LANGUAGE_LABEL,
       icon: 'globe',
+      preview: false,
       items: [languageItem()],
     },
   ];
