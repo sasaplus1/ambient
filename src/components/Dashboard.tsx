@@ -3,7 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useRecentActivity } from '../hooks/useRecentActivity';
 import type { FaceId } from '../lib/faces';
-import { settingsText } from '../state/locale';
+import { displayText, settingsText } from '../state/locale';
 import { settings, updateSettings } from '../state/settings';
 
 import { AmbientModeButton } from './AmbientModeButton';
@@ -220,8 +220,27 @@ export function Dashboard() {
               aria-label={settingsText('settings.close')}
               onClick={() => setFaceMenuOpen(false)}
             />
-            <AmbientModeButton />
-            <SettingsButton onClick={openSettings} />
+            <div class="face-menu__actions">
+              <AmbientModeButton
+                caption={
+                  <>
+                    <span class="captioned-button__label">
+                      {displayText('menu.ambient')}
+                    </span>
+                    <span class="captioned-button__hint">
+                      {displayText('menu.ambientHint')}
+                    </span>
+                  </>
+                }
+              />
+              <div class="captioned-button">
+                <SettingsButton onClick={openSettings} />
+                <span class="captioned-button__label">
+                  {displayText('menu.settings')}
+                </span>
+              </div>
+            </div>
+            <p class="face-menu__note">{displayText('menu.swipe')}</p>
           </div>
         ) : (
           <div class="dashboard__controls" data-visible={controlsVisible}>

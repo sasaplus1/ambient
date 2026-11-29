@@ -209,6 +209,11 @@ const DICTIONARY = {
 
   'ambient.start': { ja: '常時表示モードを開始', en: 'Start always-on mode' },
   'ambient.stop': { ja: '常時表示モードを終了', en: 'Stop always-on mode' },
+
+  'menu.ambient': { ja: '常時表示', en: 'Always on' },
+  'menu.ambientHint': { ja: '全画面にして消灯を防ぐ', en: 'Full screen, kept awake' },
+  'menu.settings': { ja: '設定', en: 'Settings' },
+  'menu.swipe': { ja: '左右にスワイプで画面を切り替え', en: 'Swipe sideways to change screens' },
 } satisfies Record<string, Messages>;
 
 export type MessageKey = keyof typeof DICTIONARY;

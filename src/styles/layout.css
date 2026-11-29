@@ -178,6 +178,7 @@ body {
   z-index: 10;
 
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2rem;
@@ -205,6 +206,48 @@ body {
   inset: 0;
 
   background: none;
+}
+
+.face-menu__actions {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5rem;
+}
+
+.captioned-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+
+  width: 9rem;
+
+  color: var(--fg);
+  text-align: center;
+}
+
+.captioned-button__label {
+  margin-top: 0.5rem;
+
+  font-size: 1rem;
+}
+
+.captioned-button__hint {
+  color: var(--fg-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+/* Text over the backdrop, which a tap here should still reach to close */
+.face-menu__note {
+  position: relative;
+
+  color: var(--fg-secondary);
+  font-size: 0.8125rem;
+
+  pointer-events: none;
 }
 
 .face-menu .ambient-button,
