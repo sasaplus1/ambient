@@ -96,7 +96,11 @@ export function DialSettings({ onClose }: DialSettingsProps) {
   if (level.kind === 'categories') {
     const categories = dialCategories();
 
-    options = categories.map(({ key, label }) => ({ value: key, label }));
+    options = categories.map(({ key, label, icon }) => ({
+      value: key,
+      label,
+      icon,
+    }));
     pick = (value) => {
       const category = categories.find(({ key }) => key === value);
 
@@ -109,7 +113,11 @@ export function DialSettings({ onClose }: DialSettingsProps) {
     const items = category?.items ?? [];
 
     title = category?.label ?? title;
-    options = items.map(({ key, label }) => ({ value: key, label }));
+    options = items.map(({ key, label, icon }) => ({
+      value: key,
+      label,
+      icon,
+    }));
     pick = (value) => {
       const item = items.find(({ key }) => key === value);
 
@@ -190,7 +198,7 @@ export function DialSettings({ onClose }: DialSettingsProps) {
             key={option.value}
             type="button"
             class="dial__option"
-            data-shape={asDots ? 'dot' : 'label'}
+            data-shape={asDots ? 'dot' : 'icon'}
             aria-pressed={level.kind === 'value' ? option.value === selected : undefined}
             aria-label={asDots ? option.label : undefined}
             data-swatch={option.swatch !== undefined}
@@ -204,7 +212,14 @@ export function DialSettings({ onClose }: DialSettingsProps) {
             }}
             onClick={() => pick(option.value)}
           >
-            {!asDots && option.label}
+            {!asDots && (
+              <>
+                <span class="dial__icon">
+                  {option.icon && <DialIcon name={option.icon} />}
+                </span>
+                <span class="dial__label">{option.label}</span>
+              </>
+            )}
           </button>
         ))}
 

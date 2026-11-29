@@ -58,16 +58,36 @@
     translateY(var(--dial-radius)) rotate(calc(-1 * var(--angle)));
 }
 
-.dial__option[data-shape='label'] {
-  --dial-radius: -36cqmin;
+.dial__option[data-shape='icon'] {
+  --dial-radius: -35cqmin;
 
-  padding: 1.6cqmin 3cqmin;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2cqmin;
+
+  color: var(--fg);
+}
+
+.dial__icon {
+  display: grid;
+  place-items: center;
+
+  width: 12cqmin;
+  height: 12cqmin;
 
   border: 1px solid var(--surface-border);
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--surface);
-  color: var(--fg);
-  font-size: 4.6cqmin;
+}
+
+.dial__icon svg {
+  width: 6.5cqmin;
+  height: 6.5cqmin;
+}
+
+.dial__label {
+  font-size: 3.6cqmin;
   line-height: 1;
   white-space: nowrap;
 }
