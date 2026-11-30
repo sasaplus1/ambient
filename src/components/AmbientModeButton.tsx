@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 
 import { useFullscreen } from '../hooks/useFullscreen';
@@ -22,7 +23,12 @@ function isStandaloneDisplay(): boolean {
  * fullscreen and acquires the wake lock together. Launched as a PWA the display
  * is already fullscreen, so only the wake lock is acquired.
  */
-export function AmbientModeButton() {
+type AmbientModeButtonProps = {
+  /** Shown beneath, and gone along with the button where it is not offered */
+  caption?: ComponentChildren;
+};
+
+export function AmbientModeButton({ caption }: AmbientModeButtonProps) {
   const fullscreen = useFullscreen();
   const wakeLock = useWakeLock();
 
@@ -74,7 +80,7 @@ export function AmbientModeButton() {
     startKeepAlive();
   };
 
-  return (
+  const button = (
     <button
       type="button"
       class="ambient-button"
@@ -100,5 +106,16 @@ export function AmbientModeButton() {
         )}
       </svg>
     </button>
+  );
+
+  if (caption === undefined) {
+    return button;
+  }
+
+  return (
+    <div class="captioned-button">
+      {button}
+      {caption}
+    </div>
   );
 }

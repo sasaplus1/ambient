@@ -54,6 +54,15 @@ const DICTIONARY = {
   'settings.previewShow': { ja: 'プレビューを開く', en: 'Show preview' },
   'settings.previewHide': { ja: 'プレビューを閉じる', en: 'Hide preview' },
 
+  'dial.done': { ja: '決定', en: 'Done' },
+  'dial.showCalendar': { ja: 'カレンダーを表示', en: 'Show calendar' },
+  'dial.showDate': { ja: '日付を表示', en: 'Show date' },
+  'dial.peek': { ja: '押している間だけ隠す', en: 'Hold to hide' },
+  'dial.themeMode': { ja: '切り替え', en: 'Switching' },
+  'dial.themeByBand': { ja: '時間帯ごと', en: 'By time of day' },
+  'dial.palette': { ja: '配色', en: 'Palette' },
+  'dial.cancel': { ja: 'やめる', en: 'Cancel' },
+
   'section.clock': { ja: '時計', en: 'Clock' },
   'section.date': { ja: '日付', en: 'Date' },
   'section.calendar': { ja: 'カレンダー', en: 'Calendar' },
@@ -206,6 +215,11 @@ const DICTIONARY = {
 
   'ambient.start': { ja: '常時表示モードを開始', en: 'Start always-on mode' },
   'ambient.stop': { ja: '常時表示モードを終了', en: 'Stop always-on mode' },
+
+  'menu.ambient': { ja: '常時表示', en: 'Always on' },
+  'menu.ambientHint': { ja: '全画面にして消灯を防ぐ', en: 'Full screen, kept awake' },
+  'menu.settings': { ja: '設定', en: 'Settings' },
+  'menu.swipe': { ja: '左右にスワイプで画面を切り替え', en: 'Swipe sideways to change screens' },
 } satisfies Record<string, Messages>;
 
 export type MessageKey = keyof typeof DICTIONARY;

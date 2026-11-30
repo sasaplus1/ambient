@@ -1,0 +1,122 @@
+.dial-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4cqmin;
+
+  /* Clear of the fade at the bottom once scrolled to the end */
+  padding-bottom: 6cqmin;
+}
+
+.dial-form__row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqmin;
+}
+
+.dial-form__row[data-control='toggle'] {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dial-form__label {
+  font-size: 4.4cqmin;
+}
+
+.dial-form__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6cqmin;
+}
+
+.dial-form[data-lone='true'] .dial-form__choices {
+  justify-content: center;
+}
+
+.dial-form__choice {
+  padding: 1.6cqmin 3cqmin;
+
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 3.8cqmin;
+  line-height: 1;
+}
+
+.dial-form__choice[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.dial-form__switch {
+  position: relative;
+  flex: none;
+
+  width: 11cqmin;
+  height: 6.4cqmin;
+
+  border-radius: 999px;
+  background: var(--fg-tertiary);
+  transition: background-color 150ms ease;
+}
+
+.dial-form__switch::after {
+  content: '';
+  position: absolute;
+  top: 0.8cqmin;
+  left: 0.8cqmin;
+
+  width: 4.8cqmin;
+  height: 4.8cqmin;
+
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 150ms ease;
+}
+
+.dial-form__switch[aria-checked='true'] {
+  background: var(--accent);
+}
+
+.dial-form__switch[aria-checked='true']::after {
+  transform: translateX(4.6cqmin);
+}
+
+.dial-form__swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.6cqmin;
+}
+
+/* One row per time of day, so that five of them still fit on the panel */
+.dial-form__swatches[data-layout='strip'] {
+  position: relative;
+
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 10cqmin;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+
+  /* Room for the outline of the chosen swatch, which the scroll box would clip */
+  padding: 1.4cqmin;
+  margin: -1.4cqmin;
+
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+
+/* A theme is told apart by its colours, so each is shown in them */
+.dial-form__swatch {
+  aspect-ratio: 1;
+
+  border: 1px solid var(--surface-border);
+  border-radius: 2cqmin;
+  font-size: 3.6cqmin;
+}
+
+.dial-form__swatch[aria-pressed='true'] {
+  outline: 0.8cqmin solid var(--accent);
+  outline-offset: 0.6cqmin;
+}

@@ -1,0 +1,95 @@
+.single-face-area {
+  display: grid;
+  place-items: center;
+
+  height: 100dvh;
+
+  /* Horizontal drags are swipes between faces, not the browser's to take */
+  touch-action: none;
+  user-select: none;
+}
+
+.single-face {
+  position: relative;
+
+  width: min(100vw, 100dvh);
+  height: min(100vw, 100dvh);
+}
+
+.single-face__face {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqmin;
+
+  container-type: size;
+
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1.2s ease,
+    visibility 0s linear 1.2s;
+}
+
+.single-face__face[data-active='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 1.2s ease,
+    visibility 0s;
+}
+
+/*
+ * A round screen loses the corners of its square, so anything that is not
+ * itself a circle is kept inside the square inscribed in it: 1 - 1/√2 of the
+ * side is left over, half of it on each edge.
+ */
+.single-face__face {
+  padding: 14.65%;
+}
+
+.single-face__face:has(.analog-clock) {
+  padding: 4%;
+}
+
+.single-face .analog-clock {
+  width: 100cqmin;
+}
+
+.single-face .digital-clock__time {
+  font-size: 30cqmin;
+}
+
+.single-face .digital-clock__period {
+  font-size: 8cqmin;
+}
+
+.single-face .date-display {
+  font-size: 8cqmin;
+}
+
+.single-face .calendar {
+  font-size: 6.6cqmin;
+}
+
+.single-face .weather {
+  font-size: 14cqmin;
+}
+
+.single-face .forecast {
+  font-size: 5cqmin;
+}
+
+.single-face .dashboard__footer {
+  position: static;
+  height: auto;
+  padding: 0;
+}
+
+.single-face .dashboard__footer a {
+  font-size: 3.5cqmin;
+}

@@ -1,0 +1,182 @@
+.dial-settings {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--scrim);
+  color: var(--fg);
+
+  touch-action: none;
+  user-select: none;
+}
+
+/* What the form changes shows at once, so the face around it is the preview */
+.dial-settings[data-level='form'] {
+  background: none;
+}
+
+.dial {
+  position: relative;
+
+  width: min(100vw, 100dvh);
+  height: min(100vw, 100dvh);
+
+  border-radius: 50%;
+  container-type: size;
+}
+
+.dial__option {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-35cqmin)
+    rotate(calc(-1 * var(--angle)));
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2cqmin;
+
+  color: var(--fg);
+}
+
+.dial__icon {
+  display: grid;
+  place-items: center;
+
+  width: 12cqmin;
+  height: 12cqmin;
+
+  border: 1px solid var(--surface-border);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.dial__icon svg {
+  width: 6.5cqmin;
+  height: 6.5cqmin;
+}
+
+.dial__label {
+  font-size: 3.6cqmin;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dial__centre {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqmin;
+
+  width: 50cqmin;
+  height: 50cqmin;
+
+  border-radius: 50%;
+  text-align: center;
+}
+
+/*
+ * The square inscribed in the circle, less a margin. Rounding the corners
+ * keeps them off the rim, where the screen stops.
+ */
+.dial__panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4cqmin;
+
+  width: 72cqmin;
+  height: 72cqmin;
+  padding: 3cqmin 0;
+
+  border-radius: 6cqmin;
+  background: var(--scrim);
+  backdrop-filter: blur(6px);
+}
+
+/* A black scrim turns a light theme to mud; its own colour does not */
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  /* Thick enough that the clock's hands do not run through the words */
+  .dial-settings[data-level='categories'] {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  }
+
+  .dial__panel {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+  }
+}
+
+.dial__body {
+  flex: 1;
+  align-self: stretch;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding: 0 4cqmin;
+
+  /* A row cut off at the bottom edge says there is more; a fade says it plainly */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 6cqmin), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 6cqmin), transparent);
+
+  touch-action: pan-y;
+}
+
+/* Held down, the peek button clears the panel away to show the face beneath */
+.dial-settings[data-peeking='true'] .dial__panel {
+  background: none;
+  backdrop-filter: none;
+}
+
+.dial-settings[data-peeking='true']
+  :is(.dial__title, .dial__body, .dial__action:not(.dial__peek)) {
+  opacity: 0;
+}
+
+.dial__title {
+  color: var(--fg-secondary);
+  font-size: 5cqmin;
+}
+
+.dial__actions {
+  display: flex;
+  gap: 4cqmin;
+}
+
+.dial__action {
+  display: grid;
+  place-items: center;
+
+  width: 11cqmin;
+  height: 11cqmin;
+
+  border: 1px solid var(--surface-border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.dial__action svg {
+  width: 5.5cqmin;
+  height: 5.5cqmin;
+}
+
+.dial__action[data-primary='true'] {
+  border-color: transparent;
+  background: var(--accent);
+  color: #ffffff;
+}

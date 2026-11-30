@@ -157,3 +157,122 @@ body {
 .dashboard__controls[data-visible='true'] {
   --control-opacity: 1;
 }
+
+/*
+ * After the orientation rules, which a square screen also matches: it counts
+ * as portrait, and the room reserved there for the credit would push the face
+ * off centre, when here the credit is inside the weather face instead.
+ */
+.dashboard[data-layout='single'] {
+  padding: 0;
+}
+
+/*
+ * A round screen has no corners for the controls to rest in, so on the
+ * single-face layout they stay out of sight until a tap brings them up in the
+ * middle, large enough to hit on a small screen.
+ */
+.face-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+
+  background: var(--scrim);
+
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 400ms ease,
+    visibility 0s linear 400ms;
+}
+
+/* Quick on the way in, so the tap is answered */
+.face-menu[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 120ms ease,
+    visibility 0s;
+}
+
+/* Thick enough that the clock's hands do not run through the words */
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .face-menu {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  }
+}
+
+.face-menu__backdrop {
+  position: absolute;
+  inset: 0;
+
+  background: none;
+}
+
+.face-menu__actions {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5rem;
+}
+
+.captioned-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+
+  width: 9rem;
+
+  color: var(--fg);
+  text-align: center;
+}
+
+.captioned-button__label {
+  margin-top: 0.5rem;
+
+  font-size: 1rem;
+}
+
+.captioned-button__hint {
+  color: var(--fg-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+/* Text over the backdrop, which a tap here should still reach to close */
+.face-menu__note {
+  position: relative;
+
+  color: var(--fg-secondary);
+  font-size: 0.8125rem;
+
+  pointer-events: none;
+}
+
+.face-menu .ambient-button,
+.face-menu .settings-button {
+  /* Off the corner offsets the buttons carry for the grid layout */
+  position: relative;
+  inset: auto;
+
+  width: 4.5rem;
+  height: 4.5rem;
+
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--fg);
+  opacity: 1;
+}
+
+.face-menu svg {
+  width: 2rem;
+  height: 2rem;
+}
