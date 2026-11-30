@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useRecentActivity } from '../hooks/useRecentActivity';
+import { isNearSquare } from '../lib/aspect';
 import type { FaceId } from '../lib/faces';
 import { displayText, settingsText } from '../state/locale';
 import { settings, updateSettings } from '../state/settings';
@@ -30,6 +31,12 @@ const CONTROLS_IDLE_MS = 4_000;
  */
 const SQUARE_SCREEN = '(min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4)';
 
+/*
+ * A round screen's browser can keep its bars up and leave a wide strip, which
+ * the viewport alone would give to the grid. The screen itself is still round.
+ */
+const squareDevice = () => isNearSquare(screen.width, screen.height);
+
 const FACE_MENU_MS = 4_000;
 
 /**
@@ -51,7 +58,7 @@ export function Dashboard() {
     controlsSeen,
   } = settings.value;
   const [settingsState, setSettingsState] = useState<SettingsState>('closed');
-  const single = useMediaQuery(SQUARE_SCREEN);
+  const single = useMediaQuery(SQUARE_SCREEN) || squareDevice();
   const [faceMenuOpen, setFaceMenuOpen] = useState(false);
   const [settingsFace, setSettingsFace] = useState<FaceId>();
 
