@@ -7,9 +7,9 @@ on:
       - synchronize
       - reopened
       - auto_merge_enabled
-  pull_request_review:
-    types:
-      - submitted
+  # pull_request_review:
+  #   types:
+  #     - submitted
 
 defaults:
   run:
